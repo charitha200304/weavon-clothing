@@ -103,13 +103,13 @@ export default function Hero() {
           <div className="arch relative aspect-[4/5] overflow-hidden bg-velvet shadow-2xl shadow-black/40">
             <motion.div className="h-full w-full" style={{ y: imageY }}>
               <ModernImage
-                src="/images/Champagne Silk Couture Elegance.png"
-                alt="Weavon made-to-measure champagne silk couture gown"
+                src="/images/White Gown Mirror Portrait.png"
+                alt="Weavon bespoke ivory lace gown with golden rim lighting"
                 fill
                 priority
                 shimmerDark
                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 60vw, 42vw"
-                className="object-cover object-top"
+                className="object-cover object-center"
               />
             </motion.div>
           </div>

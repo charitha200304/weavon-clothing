@@ -91,10 +91,12 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open
-          ? 'border-b border-pearl/10 bg-obsidian/85 shadow-lg shadow-obsidian/20 backdrop-blur-md'
-          : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        open
+          ? 'bg-obsidian'
+          : scrolled
+            ? 'border-b border-pearl/10 bg-obsidian/90 shadow-lg shadow-obsidian/20 backdrop-blur-md'
+            : 'bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -148,7 +150,7 @@ export default function Header() {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex h-[100dvh] touch-none flex-col justify-between overflow-hidden bg-obsidian/95 px-6 pb-6 pt-20 backdrop-blur-2xl sm:pb-8 sm:pt-24 md:hidden"
+            className="fixed inset-0 z-40 flex h-[100dvh] touch-none flex-col justify-between overflow-hidden bg-obsidian px-6 pb-6 pt-20 sm:pb-8 sm:pt-24 md:hidden"
             aria-label="Mobile"
           >
             <div className="flex flex-col">
