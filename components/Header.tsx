@@ -7,6 +7,7 @@ import { ArrowUpRight, Facebook, Instagram, Menu, X } from 'lucide-react';
 import { site, waLink } from '@/lib/site';
 
 const links = [
+  { href: '#top', label: 'Home' },
   { href: '#services', label: 'Services' },
   { href: '#collection', label: 'Collection' },
   { href: '#process', label: 'How it works' },
@@ -73,6 +74,21 @@ export default function Header() {
     };
   }, [open]);
 
+  function goHome(e: React.MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    if (open) {
+      setOpen(false);
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+      document.body.dataset.menuOpen = 'false';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
@@ -85,6 +101,7 @@ export default function Header() {
         <a
           id="navbar-wordmark"
           href="#top"
+          onClick={goHome}
           aria-label="Weavon home"
           className={`relative z-50 inline-flex items-center ${
             introDone ? 'opacity-100' : 'opacity-0'
@@ -93,12 +110,13 @@ export default function Header() {
           <Wordmark />
         </a>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-pearl/80 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 text-[13px] font-medium text-pearl/80 md:flex lg:gap-7 lg:text-sm" aria-label="Main">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="relative py-1 transition-colors hover:text-champagne after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
+              onClick={l.href === '#top' ? goHome : undefined}
+              className="relative whitespace-nowrap py-1 transition-colors hover:text-champagne after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
             >
               {l.label}
             </a>
@@ -107,7 +125,7 @@ export default function Header() {
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-champagne px-5 py-2 font-semibold text-obsidian transition-all duration-300 hover:bg-pearl hover:shadow-md hover:shadow-champagne/20"
+            className="whitespace-nowrap rounded-full bg-champagne px-4 py-2 font-semibold text-obsidian transition-all duration-300 hover:bg-pearl hover:shadow-md hover:shadow-champagne/20 lg:px-5"
           >
             Chat with us
           </a>
@@ -130,7 +148,7 @@ export default function Header() {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex h-[100dvh] touch-none flex-col justify-between overflow-hidden bg-obsidian/95 px-6 pb-8 pt-24 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 flex h-[100dvh] touch-none flex-col justify-between overflow-hidden bg-obsidian/95 px-6 pb-6 pt-20 backdrop-blur-2xl sm:pb-8 sm:pt-24 md:hidden"
             aria-label="Mobile"
           >
             <div className="flex flex-col">
@@ -138,15 +156,15 @@ export default function Header() {
                 <motion.a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={l.href === '#top' ? goHome : () => setOpen(false)}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08 + idx * 0.05, duration: 0.4 }}
-                  className="group flex items-center justify-between border-b border-pearl/10 py-4 text-pearl transition-colors hover:text-champagne"
+                  className="group flex items-center justify-between border-b border-pearl/10 py-3 text-pearl transition-colors hover:text-champagne sm:py-4"
                 >
                   <div className="flex items-baseline gap-4">
                     <span className="font-mono text-xs text-champagne/80">0{idx + 1}</span>
-                    <span className="font-display text-3xl font-medium">{l.label}</span>
+                    <span className="font-display text-2xl font-medium sm:text-3xl">{l.label}</span>
                   </div>
                   <ArrowUpRight size={20} className="text-pearl/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-champagne" />
                 </motion.a>
@@ -157,7 +175,7 @@ export default function Header() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="space-y-5"
+              className="space-y-4 sm:space-y-5"
             >
               <a
                 href={waLink()}

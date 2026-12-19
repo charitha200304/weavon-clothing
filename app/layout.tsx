@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { site } from '@/lib/site';
 import Header from '@/components/Header';
@@ -21,6 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="relative" suppressHydrationWarning>
       <body className="relative" suppressHydrationWarning>
+        <Script id="force-hero-top" strategy="beforeInteractive">
+          {`try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);var h=document.documentElement;var p=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,0);requestAnimationFrame(function(){h.style.scrollBehavior=p})}catch(e){}`}
+        </Script>
         <Preloader />
         <ThreadProgress />
         <ChristmasEffect />

@@ -4,6 +4,7 @@ import { Wordmark } from './Header';
 import Reveal from './Reveal';
 
 const navLinks = [
+  { href: '#top', label: 'Home' },
   { href: '#services', label: 'Services' },
   { href: '#collection', label: 'Collection' },
   { href: '#process', label: 'How it works' },

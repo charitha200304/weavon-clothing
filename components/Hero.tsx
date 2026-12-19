@@ -34,7 +34,7 @@ export default function Hero() {
         className="pointer-events-none absolute -bottom-32 -left-24 h-[26rem] w-[26rem] rounded-full bg-rosewood/20 blur-3xl"
       />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-5 pb-16 pt-24 sm:gap-12 sm:px-8 sm:pt-28 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-8 px-5 pb-12 pt-20 sm:gap-12 sm:px-8 sm:pb-16 sm:pt-28 lg:grid-cols-[1.1fr_0.9fr]">
         <motion.div style={{ opacity: textOpacity }}>
           <motion.span
             initial={{ opacity: 0, y: 12 }}
@@ -94,7 +94,7 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none"
+          className="relative mx-auto w-full max-w-[19rem] sm:max-w-sm md:max-w-md lg:max-w-none"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.05, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -109,7 +109,7 @@ export default function Hero() {
                 priority
                 shimmerDark
                 sizes="(max-width: 640px) 92vw, (max-width: 1024px) 60vw, 42vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </motion.div>
           </div>
