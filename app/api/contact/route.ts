@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { CONTACT_LIMITS, validateContact } from '@/lib/contact';
 
 export const runtime = 'nodejs';
 
@@ -19,11 +20,23 @@ export async function POST(req: Request) {
 
   if (clean(body.website, 50)) return NextResponse.json({ ok: true }); // honeypot: bots fill this in
 
-  const name = clean(body.name, 80), email = clean(body.email, 120), phone = clean(body.phone, 30);
-  const occasion = clean(body.occasion, 60), message = clean(body.message, 2000);
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: 'Please fill in your name, a valid email and your message.' }, { status: 400 });
+  const values = {
+    name: clean(body.name, CONTACT_LIMITS.nameMax + 1),
+    email: clean(body.email, CONTACT_LIMITS.emailMax + 1),
+    phone: clean(body.phone, CONTACT_LIMITS.phoneMax + 1),
+    occasion: clean(body.occasion, 60),
+    message: clean(body.message, CONTACT_LIMITS.messageMax + 1),
+  };
+
+  const fieldErrors = validateContact(values);
+  if (Object.keys(fieldErrors).length > 0) {
+    return NextResponse.json(
+      { error: 'Please check the highlighted fields and try again.', fieldErrors },
+      { status: 400 }
+    );
   }
+
+  const { name, email, phone, occasion, message } = values;
 
   const { SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
   if (!SMTP_USER || !SMTP_PASS) return NextResponse.json({ error: 'The email service is not set up yet.' }, { status: 500 });
@@ -35,14 +48,14 @@ export async function POST(req: Request) {
       to: CONTACT_TO || SMTP_USER,
       replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
       subject: `New enquiry from ${name} (${occasion})`,
-      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || '-'}\nOccasion: ${occasion}\n\n${message}`,
-      html: `<h2>New Weavon enquiry</h2><p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Phone:</b> ${esc(phone || '-')}<br><b>Occasion:</b> ${esc(occasion)}</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
+      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nOccasion: ${occasion}\n\n${message}`,
+      html: `<h2>New Weavon enquiry</h2><p><b>Name:</b> ${esc(name)}<br><b>Email:</b> ${esc(email)}<br><b>Phone:</b> ${esc(phone)}<br><b>Occasion:</b> ${esc(occasion)}</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
     });
     await transporter.sendMail({
       from: `"Weavon" <${SMTP_USER}>`,
       to: email,
       subject: 'We received your enquiry | Weavon',
-      html: `<div style="font-family:Georgia,serif;color:#12211a;max-width:520px"><h2>Thank you, ${esc(name)}.</h2><p>We have your enquiry and will reply within a day. For a faster answer, message us on WhatsApp.</p><p style="color:#93381a"><i>Elegance in every stitch</i><br>Weavon, Colombo</p></div>`,
+      html: `<div style="font-family:Georgia,serif;color:#141F19;max-width:520px"><h2>Thank you, ${esc(name)}.</h2><p>We have your enquiry and will reply within a day. For a faster answer, message us on WhatsApp.</p><p style="color:#B84A24"><i>Elegance in every stitch</i><br>Weavon, Colombo</p></div>`,
     });
     return NextResponse.json({ ok: true });
   } catch (e) {
